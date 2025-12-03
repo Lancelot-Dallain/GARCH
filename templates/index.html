@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Financial dashboard with performance analysis and GARCH volatility forecasting">
+    <title>Financial Dashboard - Analysis & GARCH Volatility</title>
+
+    <!-- Plotly.js for interactive charts -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Easy GARCH</h1>
+            <p>Performance analysis</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <label for="ticker">Stock ticker</label>
+                    <input type="text" id="ticker" placeholder="Ex: AAPL, MSFT, GOOGL" value="AAPL">
+                </div>
+                <div class="input-wrapper">
+                    <label for="days-back">Period (days)</label>
+                    <input type="number" id="days-back" placeholder="365" value="365" min="100" max="3650">
+                </div>
+                <div class="input-wrapper" style="display: flex; align-items: flex-end;">
+                    <button id="load-data-btn">Load data</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 1rem; color: var(--text-secondary);">Loading data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="error-message"></div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content" id="dashboard-content">
+            <!-- Performance Metrics Grid -->
+            <div class="metrics-grid" id="metrics-grid">
+                <!-- Metrics will be populated by JavaScript -->
+            </div>
+
+            <!-- Price Chart (TradingView Widget) -->
+            <div class="chart-container" id="tv-chart-container" style="height: 600px;">
+                <h2 class="chart-title">Stock price</h2>
+                <div id="tradingview_widget" style="height: calc(100% - 20px);"></div>
+                <div class="resize-handle" id="resize-handle">
+                    <span>====</span>
+                </div>
+            </div>
+
+            <!-- Returns Chart -->
+            <div class="chart-container">
+                <h2 class="chart-title">Daily returns</h2>
+                <div id="returns-chart"></div>
+            </div>
+
+            <!-- GARCH Forecast Section -->
+            <div class="garch-section" id="garch-section">
+                <h2 class="garch-title">GARCH forecast</h2>
+                <div class="garch-forecast" id="garch-forecast">
+                    <!-- GARCH forecast will be populated by JavaScript -->
+                </div>
+                <div class="model-info" id="model-info">
+                    <!-- Model info will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Diagnostics Section -->
+            <div class="charts-grid"
+                style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
+                <div class="chart-container">
+                    <h2 class="chart-title">Residuals Distribution</h2>
+                    <div id="distribution-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h2 class="chart-title">Volatility Distribution</h2>
+                    <div id="volatility-dist-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h2 class="chart-title">Residuals Q-Q Plot</h2>
+                    <div id="qq-plot"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TradingView Widget Script -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
