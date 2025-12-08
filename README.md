@@ -2,8 +2,6 @@
 
 A professional-grade financial dashboard for analyzing stock performance and forecasting volatility using advanced GARCH models. This application fetches real-time data, calculates key performance metrics, and provides sophisticated volatility forecasts to aid in risk management and trading decisions.
 
-![Dashboard Preview](https://via.placeholder.com/800x400?text=Dashboard+Preview)
-
 ## 🚀 Features
 
 ### 📊 Real-time Market Data
