@@ -1,3 +1,5 @@
+![GARCH Preview](https://raw.githubusercontent.com/Lancelot-Dallain/Easy_GARCH/main/GARCH_photo.png)
+
 # Easy GARCH - Financial Volatility Dashboard
 
 A professional-grade financial dashboard for analyzing stock performance and forecasting volatility using advanced GARCH models. This application fetches real-time data, calculates key performance metrics, and provides sophisticated volatility forecasts to aid in risk management and trading decisions.
